@@ -1,0 +1,30 @@
+{
+  "pages": [
+    { "path": "pages/home/index", "style": { "navigationBarTitleText": "Lab Master", "enablePullDownRefresh": true } },
+    { "path": "pages/equipment/index", "style": { "navigationBarTitleText": "探索设备", "enablePullDownRefresh": true } },
+    { "path": "pages/reservations/index", "style": { "navigationBarTitleText": "我的预约", "enablePullDownRefresh": true } },
+    { "path": "pages/me/index", "style": { "navigationBarTitleText": "个人中心" } },
+    { "path": "pages/login/index", "style": { "navigationBarTitleText": "欢迎登录" } },
+    { "path": "pages/account/index", "style": { "navigationBarTitleText": "账号服务" } },
+    { "path": "pages/equipment/detail", "style": { "navigationBarTitleText": "设备详情" } },
+    { "path": "pages/reservations/form", "style": { "navigationBarTitleText": "预约设备" } },
+    { "path": "pages/reservations/detail", "style": { "navigationBarTitleText": "预约详情" } },
+    { "path": "pages/reservations/group", "style": { "navigationBarTitleText": "本次预约" } },
+    { "path": "pages/reservations/calendar", "style": { "navigationBarTitleText": "预约日历" } },
+    { "path": "pages/repairs/index", "style": { "navigationBarTitleText": "我的报修", "enablePullDownRefresh": true } },
+    { "path": "pages/repairs/form", "style": { "navigationBarTitleText": "提交报修" } },
+    { "path": "pages/repairs/detail", "style": { "navigationBarTitleText": "报修详情" } },
+    { "path": "pages/learning/index", "style": { "navigationBarTitleText": "学习解除限制" } },
+    { "path": "pages/assistant/index", "style": { "navigationBarTitleText": "实验室助手" } }
+  ],
+  "globalStyle": { "navigationBarTextStyle": "black", "navigationBarTitleText": "Lab Master", "navigationBarBackgroundColor": "#f5f7fc", "backgroundColor": "#f5f7fc" },
+  "tabBar": {
+    "color": "#8390a6", "selectedColor": "#3266ed", "backgroundColor": "#ffffff", "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "首页" },
+      { "pagePath": "pages/equipment/index", "text": "设备" },
+      { "pagePath": "pages/reservations/index", "text": "预约" },
+      { "pagePath": "pages/me/index", "text": "我的" }
+    ]
+  }
+}

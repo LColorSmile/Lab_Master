@@ -1,0 +1,16 @@
+{
+  "name": "Lab Master",
+  "appid": "",
+  "description": "实验室设备预约与服务",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "vueVersion": "3",
+  "uniStatistics": { "enable": false },
+  "mp-weixin": {
+    "appid": "wx16f427295ecad90a",
+    "setting": { "urlCheck": false, "es6": true, "minified": true },
+    "usingComponents": true
+  },
+  "h5": { "router": { "mode": "hash" }, "title": "Lab Master" }
+}
