@@ -1,0 +1,60 @@
+# =============================================================================
+# Lab_Master 根目录 gitignore
+#
+# 本项目目前不是 git 仓库。一旦执行 git init，若没有本文件，
+# node_modules（13338 个文件 / 213MB）和 target（85 个文件 / 72MB）
+# 会被整包纳入版本控制 —— 那是 13449 个文件里的 99%。
+# =============================================================================
+
+# ---------- 前端依赖与构建产物 ----------
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+mobile/dist/
+mobile/.env.local
+mobile/.env.*.local
+mobile/src/project.private.config.json
+
+# ---------- 后端构建产物 ----------
+target/
+backend/target/
+backend/src/main/resources/mapper/*.xml.bak
+backend/.secrets/
+
+# ---------- 本机记录中的 API 凭据 ----------
+/笔记/API Key.txt
+
+# ---------- 日志（含 backend/_boot.log，已积累到 697KB） ----------
+*.log
+logs/
+
+# ---------- IDE / 编辑器 ----------
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+
+# ---------- 临时脚本输出 ----------
+tools/_*.txt
+tools/_*.log
+tools/_learning*.json
+__pycache__/
+*.pyc
+
+# Public GitHub copy: local files and generated outputs
+.env
+.env.*
+!.env.example
+.secrets/
+.tmp/
+.cursor/
+分享包/
+笔记/
+开题答辩/
+**/project.private.config.json
+*.db
+*.sqlite*
+
