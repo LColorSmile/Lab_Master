@@ -1,0 +1,87 @@
+# =============================================================================
+# 融合大语言模型的实验室器材管理系统 —— 后端配置
+# =============================================================================
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  config:
+    import: "optional:file:./.secrets/local-secrets.yml,optional:file:./backend/.secrets/local-secrets.yml"
+  application:
+    name: lab-equipment
+
+  # ========== 数据源 ==========
+  datasource:
+    url: jdbc:mysql://localhost:3306/lab_equipment?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    # 优先使用 LAB_DB_PASSWORD；本机凭据保存在已忽略的 .secrets/local-secrets.yml。
+    password: ${LAB_DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # ========== Jackson 日期格式 ==========
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+  # ========== Spring AI → DeepSeek (OpenAI 兼容接口) ==========
+  # base-url 不要带 /v1，Spring AI 会自动拼 /v1/chat/completions
+  ai:
+    openai:
+      api-key: ${DEEPSEEK_API_KEY:}
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-flash
+          temperature: 0.7
+          max-tokens: 2048
+
+  # 禁用 Spring AI 自动重试（避免 4xx 错误时反复刷屏）
+  ai.retry:
+    max-attempts: 1
+    on-client-errors: false
+
+# ========== MyBatis-Plus ==========
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.lab.equipment.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+      id-type: auto
+
+# ========== JWT 配置 ==========
+jwt:
+  secret: ${LAB_JWT_SECRET:}
+  expiration: 86400000  # 24小时（毫秒）
+  header: Authorization
+  prefix: "Bearer "
+
+  # ========== LLM 调用超时熔断 ==========
+lab:
+  ai:
+    # 单次 LLM 调用超时（秒）；超时立即熔断，走本地规则 / 知识库兜底，不抛异常
+    timeout-seconds: 30
+    web-search:
+      enabled: true
+      # DeepSeek 不提供原生 web_search，直接用 Bing RSS 检索并交给模型整理
+      native-enabled: false
+      model: deepseek-flash
+
+# ========== 日志 ==========
+logging:
+  level:
+    com.lab.equipment: debug
+    org.springframework.security: info
+    com.baomidou.mybatisplus: info
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
